@@ -128,3 +128,32 @@
     @apply font-sans;
   }
 }
+/* HP.DEV palette: high-contrast blue and cyan in both themes. */
+:root {
+  --background: #f4f7fc; --foreground: #14223a;
+  --card: #ffffff; --card-foreground: #14223a;
+  --popover: #ffffff; --popover-foreground: #14223a;
+  --primary: #174fc7; --primary-foreground: #ffffff;
+  --secondary: #e5edf9; --secondary-foreground: #17325f;
+  --muted: #eaf0fa; --muted-foreground: #46566f;
+  --accent: #e0ebff; --accent-foreground: #17325f;
+  --border: #d1dced; --input: #a1b0c6; --ring: #1858cc;
+  --hp-accent: #1255b0; --hp-line: #dbe5f3;
+}
+.dark {
+  --background: #11192c; --foreground: #f3f7ff;
+  --card: #0d1525; --card-foreground: #f3f7ff;
+  --popover: #101b2e; --popover-foreground: #f3f7ff;
+  --primary: #2563eb; --primary-foreground: #ffffff;
+  --secondary: #202e43; --secondary-foreground: #edf5ff;
+  --muted: #19253a; --muted-foreground: #b5c7df;
+  --accent: #243650; --accent-foreground: #f3f7ff;
+  --border: #2c3c54; --input: #60738b; --ring: #67d9ff;
+  --hp-accent: #65def7; --hp-line: #1a263c;
+}
+body { background-image: linear-gradient(90deg,var(--hp-line) 1px,transparent 1px),linear-gradient(var(--hp-line) 1px,transparent 1px); background-size: 48px 48px; }
+.hp-accent { color: var(--hp-accent); }
+.hp-panel { border: 1px solid var(--border); border-radius: 1.5rem; background: var(--card); }
+.hp-kicker { color: var(--hp-accent); font-family: var(--font-mono); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }

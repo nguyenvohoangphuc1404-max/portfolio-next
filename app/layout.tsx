@@ -1,4 +1,3 @@
-
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -24,34 +23,34 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
         >
           <div className="flex min-h-screen flex-col">
-            <header className="border-b">
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3">Chuyển đến nội dung</a>
+            <header className="sticky top-0 z-40 border-b bg-card">
               <nav
                 aria-label="Điều hướng chính"
-                className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 p-4"
+                className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4"
               >
-                <Link href="/" className="font-bold">
-                  Portfolio
+                <Link href="/" className="hp-accent mr-2 font-mono text-lg font-bold">
+                  HP.DEV
                 </Link>
 
                 <Link href="/">Trang chủ</Link>
                 <Link href="/about">Giới thiệu</Link>
                 <Link href="/projects">Dự án</Link>
-
                 <div className="ml-auto">
                   <ThemeToggle />
                 </div>
               </nav>
             </header>
 
-            <div className="flex-1">
+            <div id="main-content" className="flex-1">
               {children}
             </div>
 
-            <footer className="border-t p-6 text-center text-sm">
+            <footer className="border-t bg-card p-6 text-center text-sm text-muted-foreground">
               © 2026 Nguyễn Võ Hoàng Phúc.
               Portfolio v3 – Next.js.
             </footer>
