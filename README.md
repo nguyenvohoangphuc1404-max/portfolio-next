@@ -42,7 +42,7 @@ Dialog sử dụng tương tác phía client để mở và đóng hộp thoại
 
 ## Hướng dẫn chạy
 
-`npm install`
+`npm ci`
 
 `npm run dev`
 
@@ -61,5 +61,11 @@ Truy cập http://localhost:3000.
 
 ## Liên kết nộp bài
 
-- GitHub: Bổ sung sau khi push.
-- Vercel Production: Bổ sung sau khi deploy.
+- GitHub: https://github.com/nguyenvohoangphuc1404-max/portfolio-next
+- Vercel Production (cần kiểm tra lại sau bản sửa lỗi): https://portfolio-next-tau-three.vercel.app
+
+## Cấu hình triển khai
+
+`vercel.json` chỉ định Next.js, dùng `npm ci` và `npm run build`, không chỉ định thư mục đầu ra riêng. Không sử dụng static export để giữ chức năng tối ưu ảnh mặc định của Next.js. Sau khi push lên main, kiểm tra deployment mới và truy cập tên miền Production. Nếu còn 404 trên trang chủ, kiểm tra Build Logs và Resources của bản triển khai mới.
+
+Kết quả lint/build, Lighthouse và HTTP status của bản sửa này cần kiểm chứng thực tế trước khi nộp.

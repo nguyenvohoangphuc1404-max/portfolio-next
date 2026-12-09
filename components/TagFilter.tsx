@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -72,7 +71,7 @@ export function TagFilter({ tags, projects }: Props) {
         {filtered.map((project) => (
           <Card key={project.slug}>
             <CardHeader>
-              <CardTitle>{project.title}</CardTitle>
+              <CardTitle><h2>{project.title}</h2></CardTitle>
               <CardDescription>
                 {project.description}
               </CardDescription>
@@ -88,13 +87,14 @@ export function TagFilter({ tags, projects }: Props) {
               <Link
                 href={`/projects/${project.slug}`}
                 className="font-medium underline"
+                aria-label={`Xem chi tiết: ${project.title}`}
               >
                 Xem chi tiết
               </Link>
 
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button variant="outline">
+                  <Button variant="outline" aria-label={`Xem nhanh: ${project.title}`}>
                     Xem nhanh
                   </Button>
                 </DialogTrigger>

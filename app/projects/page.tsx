@@ -1,42 +1,22 @@
+import type { Metadata } from 'next';
+import { projects } from '@/lib/projects';
+import { TagFilter } from '@/components/TagFilter';
 
-import Link from 'next/link';
+export const metadata: Metadata = {
+  title: 'Dự án',
+  description: 'Danh sách dự án về web, IoT, vật lý và tự động hóa.',
+};
 
-export default function HomePage() {
+export default function ProjectsPage() {
+  const tags = [...new Set(projects.flatMap((project) => project.tags))];
+
   return (
-    <main className="mx-auto max-w-6xl px-8 py-24">
-      <p className="mb-4 text-muted-foreground">
-        PORTFOLIO CÁ NHÂN
+    <main className="mx-auto max-w-6xl space-y-6 p-8">
+      <h1 className="text-3xl font-bold">Dự án của tôi</h1>
+      <p className="text-muted-foreground">
+        Các dự án về công nghệ, vật lý và kỹ thuật.
       </p>
-
-      <h1 className="text-4xl font-bold sm:text-6xl">
-        Nguyễn Võ Hoàng Phúc
-      </h1>
-
-      <p className="mt-4 text-xl">
-        Vật lý · Công nghệ · IoT · Phát triển Web
-      </p>
-
-      <p className="mt-6 max-w-2xl text-muted-foreground">
-        Chào mừng bạn đến với portfolio của mình.
-        Đây là nơi giới thiệu các dự án học tập,
-        nghiên cứu và phát triển công nghệ.
-      </p>
-
-      <div className="mt-8 flex flex-wrap gap-4">
-        <Link
-          href="/projects"
-          className="rounded-lg bg-primary px-6 py-3 text-primary-foreground"
-        >
-          Khám phá dự án
-        </Link>
-
-        <Link
-          href="/about"
-          className="rounded-lg border px-6 py-3"
-        >
-          Giới thiệu bản thân
-        </Link>
-      </div>
+      <TagFilter tags={tags} projects={projects} />
     </main>
   );
 }

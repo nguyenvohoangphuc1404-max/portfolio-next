@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Luật dự án
+
+- Sử dụng Next.js App Router, TypeScript và Tailwind CSS v4; đọc tài liệu đúng phiên bản trong `node_modules/next/dist/docs/` trước khi sửa code.
+- Ưu tiên Server Component; chỉ dùng `'use client'` khi cần state, event handler, hook hoặc API trình duyệt.
+- Không sử dụng Pages Router, `next/router` hay `getServerSideProps`; không lạm dụng `any`.
+- Route động phải await params, có `generateMetadata` riêng và `notFound()` khi không tìm thấy dữ liệu.
+- Sử dụng `next/image`, shadcn/ui (Radix) và next-themes.
+- Giao diện tiếng Việt, hỗ trợ sáng/tối và Accessibility.
+- Kiểm tra `npm run lint`, `npm run build`, HTTP 404 và Lighthouse trước khi nộp.
+- AI phải liệt kê file dự kiến sửa, giải thích thay đổi và ghi rõ những kiểm chứng chưa thực hiện.
