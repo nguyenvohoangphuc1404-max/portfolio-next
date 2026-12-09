@@ -98,16 +98,13 @@ npm run build
 
 ## Kết quả Lighthouse
 
-Kết quả đo trên phiên bản trước khi nâng cấp giao diện:
+- Performance: 86/100
+- Accessibility: 100/100
+- Best Practices: 96/100
+- SEO: 100/100
 
-| Tiêu chí | Điểm |
-|---|---:|
-| Performance | 84 |
-| Accessibility | 100 |
-| Best Practices | 96 |
-| SEO | 100 |
-
-Phiên bản hiện tại cần được đo lại trên Vercel Production.
+Đo trên trang chủ Vercel Production ngày 09/12/2026.
+Đạt yêu cầu SEO và Accessibility từ 90 trở lên.
 
 ## Cấu hình triển khai
 
