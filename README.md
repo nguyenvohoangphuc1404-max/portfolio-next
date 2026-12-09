@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio v3 – Next.js
 
-## Getting Started
+**Sinh viên:** Nguyễn Võ Hoàng Phúc
 
-First, run the development server:
+**Môn học:** PHY10615 – Phát triển ứng dụng web
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Bài tập:** BT4 – Portfolio v3
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Công nghệ sử dụng
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js App Router
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui (Radix)
+- next-themes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Sơ đồ Route
 
-## Learn More
+- `/`: Trang chủ
+- `/about`: Giới thiệu bản thân
+- `/projects`: Danh sách dự án
+- `/projects/[slug]`: Chi tiết dự án
+- Route không tồn tại: Trang 404
 
-To learn more about Next.js, take a look at the following resources:
+## Server và Client Component
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+RootLayout, HomePage, AboutPage, ProjectsPage và ProjectPage sử dụng Server Component vì chủ yếu hiển thị nội dung và xử lý dữ liệu.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+TagFilter sử dụng Client Component vì cần useState và sự kiện onClick để lọc danh sách dự án.
 
-## Deploy on Vercel
+ThemeProvider và ThemeToggle sử dụng Client Component để quản lý chế độ sáng/tối và sử dụng hook useTheme.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Dialog sử dụng tương tác phía client để mở và đóng hộp thoại.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO và Accessibility
+
+- Metadata riêng cho từng trang.
+- generateMetadata cho route động.
+- next/image hỗ trợ tối ưu hình ảnh.
+- Sử dụng HTML semantic, alt, aria-label và aria-pressed.
+- Sử dụng notFound() để xử lý dự án không tồn tại.
+
+## Hướng dẫn chạy
+
+`npm install`
+
+`npm run dev`
+
+Truy cập http://localhost:3000.
+
+## Kiểm tra
+
+`npm run lint`
+
+`npm run build`
+
+## Kết quả Lighthouse
+
+- SEO: Chưa đo.
+- Accessibility: Chưa đo.
+
+## Liên kết nộp bài
+
+- GitHub: Bổ sung sau khi push.
+- Vercel Production: Bổ sung sau khi deploy.
